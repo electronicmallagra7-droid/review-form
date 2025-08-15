@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>Lucky Draw Entry Form</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+        margin: 0;
+        background-color: #1e1e1e;
+        font-family: "Segoe UI", sans-serif;
+      }
+      body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      /* Slightly smaller form */
+      form {
+        position: fixed;
+        top: 4.5%;
+        left: 50%;
+        transform: translateX(-50%);
+        background: linear-gradient(145deg, #3a3f47, #2e3238);
+        padding: 28px;
+        border-radius: 18px;
+        width: 92%;
+        max-width: 720px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        display: flex;
+        flex-direction: column;
+        color: white;
+        animation: fadeIn 0.5s ease-in-out;
+      }
+      .logo {
+        display: block;
+        margin: 0 auto 8px;
+        width: 220px;
+      }
+      h1 {
+        text-align: center;
+        color: #ffdd57;
+        margin: 6px 0 8px 0;
+        font-size: 2.1rem;
+      }
+      .subtitle {
+        text-align: center;
+        font-size: 1rem;
+        color: #f5f5f5;
+        margin-bottom: 16px;
+      }
+      input,
+      select,
+      button {
+        width: 100%;
+        padding: 14px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 12px;
+        font-size: 15px;
+        background: #fff;
+        transition: all 0.3s ease;
+      }
+      input:focus,
+      select:focus {
+        border: 2px solid #ffdd57;
+        outline: none;
+        box-shadow: 0 0 10px rgba(255, 221, 87, 0.6);
+      }
+      button {
+        background: linear-gradient(90deg, #ffdd57, #f5b700);
+        color: black;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.1s ease;
+      }
+      button:hover {
+        background: linear-gradient(90deg, #f5b700, #d89e00);
+        transform: scale(1.03);
+      }
+
+      #thankYouMessage {
+        text-align: center;
+        font-size: 1.15em;
+        color: #00ff88;
+        font-weight: 700;
+        margin-top: 12px;
+        display: none;
+        line-height: 1.35;
+      }
+      #luckyNumberBadge {
+        display: inline-block;
+        margin-top: 6px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        background: #222;
+        color: #ffdd57;
+        font-weight: 800;
+        font-size: 1.05em;
+        border: 2px dashed #ffdd57;
+      }
+      .privacy-note {
+        margin-top: 10px;
+        font-size: 0.85rem;
+        text-align: center;
+        color: #ccc;
+      }
+      .lang-toggle {
+        background: #444;
+        color: white;
+        font-size: 0.9rem;
+        padding: 7px 14px;
+        border-radius: 8px;
+        cursor: pointer;
+        border: none;
+        margin: 8px auto;
+        display: block;
+      }
+      .clock {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: #ffdd57;
+        background: rgba(0, 0, 0, 0.4);
+        padding: 4px 8px;
+        border-radius: 6px;
+        letter-spacing: 0.5px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      .rating-container {
+        margin-top: 14px;
+        text-align: center;
+      }
+      .rating-label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 1rem;
+        color: #ffdd57;
+      }
+      .stars {
+        display: inline-flex;
+        gap: 6px;
+        font-size: 1.8rem;
+        cursor: pointer;
+      }
+      .stars span {
+        color: #555; /* default gray */
+        transition: color 0.2s ease;
+      }
+      .stars span.hover,
+      .stars span.active {
+        color: #ffdd57;
+      }
+
+      @media (max-width: 599px) {
+        .stars {
+          font-size: 1.5rem;
+          gap: 4px;
+        }
+      }
+
+      @media (max-width: 599px) {
+        .stars span {
+          font-size: 1.4rem;
+          gap: 6px;
+        }
+      }
+
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translate(-50%, -10px);
+        }
+        to {
+          opacity: 1;
+          transform: translate(-50%, 0);
+        }
+      }
+
+      @media (min-width: 600px) and (max-width: 1024px) {
+        form {
+          max-width: 78%;
+          top: 4%;
+          padding: 22px;
+        }
+        .logo {
+          width: 170px;
+        }
+        h1 {
+          font-size: 1.8rem;
+        }
+        input,
+        select,
+        button {
+          padding: 12px;
+          font-size: 14px;
+        }
+      }
+      @media (max-width: 599px) {
+        form {
+          position: relative;
+          transform: none;
+          top: auto;
+          left: auto;
+          width: 100%;
+          padding: 18px;
+        }
+        .logo {
+          width: 140px;
+        }
+        h1 {
+          font-size: 1.6rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <form id="customerForm">
+      <img src="logo.png" alt="Logo" class="logo" />
+      <div class="clock" id="clock"></div>
+
+      <button type="button" class="lang-toggle" onclick="toggleLanguage()">
+        हिंदी / English
+      </button>
+
+      <h1 id="formTitle">🎉 Lucky Draw Entry</h1>
+      <div class="subtitle" id="formSubtitle">
+        Fill in your details for a chance to win exciting prizes! 🎁
+      </div>
+
+      <input
+        type="text"
+        name="name"
+        id="nameField"
+        placeholder="Your Name (for lucky draw entry)"
+        required
+      />
+      <input
+        type="tel"
+        name="phone"
+        id="phoneField"
+        placeholder="Phone (so we can call if you win)"
+      />
+      <input
+        type="email"
+        name="email"
+        id="emailField"
+        placeholder="Email (so we can notify you)"
+      />
+      <input
+        type="text"
+        name="address"
+        id="addressField"
+        placeholder="Your Address"
+        required
+      />
+
+      <select name="purpose" id="purposeField" required>
+        <option value="" disabled selected>Reason for Visit</option>
+        <option value="Inquiry">Inquiry</option>
+        <option value="Purchase">Purchase</option>
+        <option value="Complaint">Complaint</option>
+        <option value="Other">Other</option>
+      </select>
+      <!-- Rating System -->
+      <div class="rating-container">
+        <label for="ratingStars" class="rating-label"
+          >Rate Your Experience:</label
+        >
+        <div id="ratingStars" class="stars">
+          <span data-value="1">★</span>
+          <span data-value="2">★</span>
+          <span data-value="3">★</span>
+          <span data-value="4">★</span>
+          <span data-value="5">★</span>
+        </div>
+        <input type="hidden" name="rating" id="ratingInput" value="0" />
+      </div>
+
+      <button type="submit" id="submitButton">
+        Submit to win the Lucky Draw🎉
+      </button>
+
+      <div id="thankYouMessage"></div>
+      <div class="privacy-note" id="privacyNote">
+        We respect your privacy. Your details are only used for the lucky draw.
+      </div>
+    </form>
+
+    <script>
+      // Real-time clock with date (no dependency on sheet)
+      function updateClock() {
+        const el = document.getElementById("clock");
+        const now = new Date();
+        const date = now.toLocaleDateString("en-IN", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
+        let h = now.getHours(),
+          m = now.getMinutes(),
+          s = now.getSeconds();
+        const ampm = h >= 12 ? "PM" : "AM";
+        h = h % 12 || 12;
+        m = m < 10 ? "0" + m : m;
+        s = s < 10 ? "0" + s : s;
+        el.textContent = `${date} ${h}:${m}:${s} ${ampm}`;
+      }
+      setInterval(updateClock, 1000);
+      updateClock();
+    </script>
+
+    <script>
+      // ⬅️ Replace with your deployed Apps Script Web App URL (ends with /exec)
+      const scriptURL =
+        "https://script.google.com/macros/s/AKfycbxC_ji7-sVCHjZbCPI8-Xg1uhLdxDk7Vth2OohbububuFhNBe9B1O2kvg2lfaGhqvDcCA/exec";
+
+      let currentLang = "en";
+      const translations = {
+        en: {
+          title: "🎉 Lucky Draw Entry",
+          subtitle:
+            "Fill in your details for a chance to win exciting prizes! 🎁",
+          name: "Your Name (for lucky draw entry)",
+          phone: "Phone (so we can call if you win)",
+          email: "Email (so we can notify you)",
+          address: "Your Address",
+          purposeDefault: "Reason for Visit",
+          purposes: ["Inquiry", "Purchase", "Complaint", "Other"],
+          submit: "Enter the Draw",
+          thankYou:
+            "🎊 Thank You! You’re now entered into our lucky draw. Winners will be contacted soon!",
+          privacy:
+            "We respect your privacy. Your details are only used for the lucky draw.",
+          alert:
+            "Please provide at least a phone number or an email address so we can contact you if you win.",
+          yourNumber: "🎟️ Your Lucky Draw Number is:",
+        },
+        hi: {
+          title: "🎉 लकी ड्रॉ में भाग लें",
+          subtitle:
+            "रोमांचक पुरस्कार जीतने का मौका पाने के लिए अपनी जानकारी भरें! 🎁",
+          name: "अपना नाम (लकी ड्रॉ के लिए)",
+          phone: "फ़ोन (अगर आप जीतते हैं तो हम कॉल करेंगे)",
+          email: "ईमेल (अगर आप जीतते हैं तो हम सूचित करेंगे)",
+          address: "आपका पता",
+          purposeDefault: "आगमन का कारण",
+          purposes: ["पूछताछ", "खरीदारी", "शिकायत", "अन्य"],
+          submit: "ड्रॉ में भाग लें",
+          thankYou:
+            "🎊 धन्यवाद! आप अब हमारे लकी ड्रॉ में शामिल हो गए हैं। विजेताओं से जल्द संपर्क किया जाएगा!",
+          privacy:
+            "हम आपकी गोपनीयता का सम्मान करते हैं। आपकी जानकारी केवल लकी ड्रॉ के लिए उपयोग की जाएगी।",
+          alert:
+            "कृपया कम से कम एक फ़ोन नंबर या ईमेल पता प्रदान करें ताकि हम आपसे संपर्क कर सकें।",
+          yourNumber: "🎟️ आपका लकी ड्रॉ नंबर है:",
+        },
+      };
+
+      function toggleLanguage() {
+        currentLang = currentLang === "en" ? "hi" : "en";
+        const t = translations[currentLang];
+        document.getElementById("formTitle").textContent = t.title;
+        document.getElementById("formSubtitle").textContent = t.subtitle;
+        document.getElementById("nameField").placeholder = t.name;
+        document.getElementById("phoneField").placeholder = t.phone;
+        document.getElementById("emailField").placeholder = t.email;
+        document.getElementById("addressField").placeholder = t.address;
+
+        const sel = document.getElementById("purposeField");
+        sel.innerHTML = `<option value="" disabled selected>${t.purposeDefault}</option>`;
+        t.purposes.forEach((p) => {
+          const opt = document.createElement("option");
+          opt.value = p;
+          opt.textContent = p;
+          sel.appendChild(opt);
+        });
+
+        document.getElementById("submitButton").textContent = t.submit;
+        document.getElementById("privacyNote").textContent = t.privacy;
+      }
+      // Rating stars functionality
+      const stars = document.querySelectorAll("#ratingStars span");
+      const ratingInput = document.getElementById("ratingInput");
+
+      stars.forEach((star) => {
+        star.addEventListener("mouseover", function () {
+          const val = parseInt(this.dataset.value);
+          stars.forEach((s) =>
+            s.classList.toggle("hover", parseInt(s.dataset.value) <= val)
+          );
+        });
+
+        star.addEventListener("mouseout", function () {
+          stars.forEach((s) => s.classList.remove("hover"));
+        });
+
+        star.addEventListener("click", function () {
+          const val = parseInt(this.dataset.value);
+          ratingInput.value = val;
+          stars.forEach((s) =>
+            s.classList.toggle("active", parseInt(s.dataset.value) <= val)
+          );
+        });
+      });
+
+      document
+        .getElementById("customerForm")
+        .addEventListener("submit", function (e) {
+          e.preventDefault();
+          const phone = this.phone.value.trim();
+          const email = this.email.value.trim();
+          const t = translations[currentLang];
+
+          if (!phone && !email) {
+            alert(t.alert);
+            return;
+          }
+
+          const formData = new FormData(this);
+
+          fetch(scriptURL, {
+            method: "POST",
+            body: formData,
+            redirect: "follow",
+          })
+            .then((res) => {
+              if (!res.ok)
+                return res.text().then((txt) => {
+                  throw new Error(txt || "HTTP " + res.status);
+                });
+              return res.json().catch(() => {
+                throw new Error("Invalid JSON from server");
+              });
+            })
+            .then((data) => {
+              const thankEl = document.getElementById("thankYouMessage");
+              if (data && data.success && data.luckyNumber) {
+                thankEl.innerHTML = `${t.thankYou}<br><span id="luckyNumberBadge">${t.yourNumber} <strong>${data.luckyNumber}</strong></span>`;
+              } else {
+                thankEl.innerHTML = `${t.thankYou}<br><span id="luckyNumberBadge">We will contact you after some time.</span>`;
+                console.warn("Server response missing luckyNumber:", data);
+              }
+              thankEl.style.display = "block";
+              window.scrollTo({ top: 0, behavior: "smooth" });
+
+              this.reset();
+
+              // Show for 15 seconds (as requested earlier), then hide
+              setTimeout(() => {
+                thankEl.style.display = "none";
+                thankEl.textContent = ""; // clear content
+              }, 3000);
+            })
+            .catch((err) => {
+              console.error("Submit error:", err);
+              alert("❌ There was an error saving the data. Please try again.");
+            });
+        });
+    </script>
+  </body>
+</html>
